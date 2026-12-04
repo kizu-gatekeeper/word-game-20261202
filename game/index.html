@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainword — the word game with a chain twist</title>
+<style>
+  :root{--bg:#12141c;--panel:#1d2130;--tile:#2a2f42;--line:#3a405c;--text:#f2f4f8;--muted:#9aa3b8;--green:#3fae6a;--yellow:#d9a521;--grey:#4a5064;--accent:#ffcf4d;--pink:#ef6aa5}
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:14px}
+  header{text-align:center} h1{margin:2px 0;font-size:34px;letter-spacing:3px} h1 span{color:var(--accent)}
+  .tag{color:var(--muted);margin:2px 0 10px;font-size:15px}
+  #hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+  .pill b{color:var(--accent)}
+  #cluebar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;max-width:560px;text-align:center;margin-bottom:12px;font-size:15px}
+  #cluebar .cat{color:var(--pink);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+  #board{display:grid;grid-template-rows:repeat(6,58px);gap:6px;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:repeat(5,58px);gap:6px}
+  .tile{border:2px solid var(--line);background:var(--tile);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;text-transform:uppercase}
+  .tile.filled{border-color:#6b7392}
+  .tile.correct{background:var(--green);border-color:var(--green)} .tile.present{background:var(--yellow);border-color:var(--yellow)} .tile.absent{background:var(--grey);border-color:var(--grey)}
+  #msg{min-height:24px;font-weight:700;color:var(--accent);text-align:center;margin:4px}
+  #actions{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap;justify-content:center}
+  button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+  button:hover{border-color:var(--accent)} button:disabled{opacity:.45;cursor:default}
+  button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+  #keyboard{display:flex;flex-direction:column;gap:6px;align-items:center}
+  .krow{display:flex;gap:5px}
+  .key{min-width:38px;height:52px;padding:0 8px;border-radius:8px;background:#39405a;border:none;font-size:16px}
+  .key.correct{background:var(--green)} .key.present{background:var(--yellow)} .key.absent{background:#232635;color:var(--muted)}
+  .key.wide{min-width:62px;font-size:13px}
+  #overlay{position:fixed;inset:0;background:rgba(8,9,14,.82);display:flex;align-items:center;justify-content:center;padding:18px}
+  #card{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:560px;padding:28px;text-align:center}
+  #card h2{margin-top:0;font-size:28px} #card p{color:var(--muted);line-height:1.55;font-size:16px} #card p b{color:var(--text)}
+  .howto{text-align:left;margin:14px auto;max-width:460px}
+  #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:520px){.row{grid-template-columns:repeat(5,52px)}#board{grid-template-rows:repeat(6,52px)}.tile{font-size:26px}}
+</style>
+</head>
+<body>
+<header><h1>CHAIN<span>WORD</span></h1><p class="tag">Guess the word. Keep the chain alive.</p></header>
+<div id="hud">
+  <div class="pill">Score <b id="score">0</b></div>
+  <div class="pill">Chain <b id="chain">1</b> 🔗</div>
+  <div class="pill">Streak <b id="streak">0</b></div>
+  <div class="pill">Hint coins <b id="coins">1</b> 🪙</div>
+</div>
+<div id="cluebar"><span class="cat" id="cat">Category</span><div id="clue">Press New Game to start.</div></div>
+<div id="board" aria-label="Guess board"></div>
+<p id="msg" role="status"></p>
+<div id="actions">
+  <button id="hintBtn">💡 Clue (1 coin)</button>
+  <button id="letterBtn">🔤 Reveal letter (2 coins)</button>
+  <button id="newBtn" class="primary">New game</button>
+</div>
+<div id="keyboard" aria-label="On-screen keyboard"></div>
+<div id="overlay"><div id="card"></div></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
